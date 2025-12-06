@@ -1,0 +1,17 @@
+import { NextFunction, Request, Response } from "express";
+
+export const errorHandler = (
+    err: Error,
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    console.error('X Error: ', err);
+    const statusCode = res.statusCode !== 200 ? res.statusCode : 500;
+
+    res.status(statusCode).json({
+        success: false,
+        message: err.message || 'Internal server error',
+        ...(process.env.NODE_ENV === 'development' && { stack: err.stack}),
+    })
+}
